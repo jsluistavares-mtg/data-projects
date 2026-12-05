@@ -1,0 +1,28 @@
+---
+description: Desenvolver, manter e otimizar pipelines com autonomia
+alwaysApply: true
+---
+
+# Autonomia do pipeline
+
+Pipeline deste portfólio uma pessoa desenvolve, roda, corrige e evolui sem passo manual escondido.
+
+Antes de implementar ou mudar um job, deixe no README:
+
+- Qual comando sobe o ambiente, roda a carga e roda os testes?
+- Como a falha aparece e qual partição ficou incompleta?
+- Como se reprocessa um intervalo sem editar código?
+- Qual regra de negócio, se mudar, toca qual modelo — e qual teste segura a regressão?
+
+```text
+# ❌ BAD
+Notebook com caminho local, ordem de células implícita e "rodar de novo se der erro".
+
+# ✅ GOOD
+python -m src.load --from 2026-01-01 --to 2026-01-31
+Falha interrompe a gold. O mesmo comando reprocessa o intervalo.
+```
+
+- Otimização entra no mesmo job e preserva grão, chave e idempotência. Sem segundo caminho "rápido" sem contrato.
+- Dependência nova tem versão fixa e entra no caminho feliz local. Sem serviço que o autor não consiga subir.
+- Se faltar o comando de rerun, o teste de regressão ou o ponto em que a falha para, não dê o pipeline por pronto.

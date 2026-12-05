@@ -1,0 +1,13 @@
+product_id,product_name,category,unit_price_brl
+prd_0000,Produto 0000,casa,10.90
+prd_0001,Produto 0001,eletronicos,17.90
+prd_0002,Produto 0002,livros,24.90
+prd_0003,Produto 0003,esporte,31.90
+prd_0004,Produto 0004,casa,38.90
+prd_0005,Produto 0005,eletronicos,45.90
+prd_0006,Produto 0006,livros,52.90
+prd_0007,Produto 0007,esporte,59.90
+prd_0008,Produto 0008,casa,66.90
+prd_0009,Produto 0009,eletronicos,73.90
+prd_0010,Produto 0010,livros,80.90
+prd_0011,Produto 0011,esporte,87.90

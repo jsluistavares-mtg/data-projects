@@ -1,0 +1,46 @@
+---
+alwaysApply: true
+---
+# Engenharia de dados
+
+Pipelines são reproduzíveis, idempotentes e testáveis.
+
+## Camadas
+
+- `bronze`: dado como chegou. Sem regra de negócio. Imutável ou overwrite da partição de carga.
+- `silver`: tipo, deduplicação, chave e conformidade. Uma entidade por tabela.
+- `gold`: consumo. Fatos e dimensões com grão documentado (`gold_{dominio}_fct_{entidade}` ou `gold_{dominio}_dim_{entidade}`).
+- Não publique mart lendo direto da bronze.
+
+## Carga
+
+- Reexecutar o mesmo intervalo não duplica linha. Prefira merge pela chave ou overwrite da partição a `INSERT` cego.
+- Carga incremental declara a marca d'água (coluna e granularidade) e uma janela para dado atrasado.
+- Esquema é explícito: tipo, nulidade e chave. Não infira esquema de amostra na carga permanente.
+- Transformação é determinística. `current_timestamp` só entra em coluna de auditoria (`_loaded_at`).
+
+```sql
+-- ❌ BAD — reexecutar duplica e esconde o esquema
+insert into silver_sales_orders
+select * from bronze_sales_orders;
+
+-- ✅ GOOD — reprocessa a partição com colunas explícitas
+delete from silver_sales_orders
+where order_date = date '2026-01-15';
+
+insert into silver_sales_orders (order_id, customer_id, order_date, amount_brl)
+select
+    order_id,
+    customer_id,
+    cast(order_ts as date) as order_date,
+    amount_brl
+from bronze_sales_orders
+where cast(order_ts as date) = date '2026-01-15';
+```
+
+## Contrato mínimo de tabela
+
+- Nome em snake_case. Sem `SELECT *` em modelo versionado.
+- Documente o grão ("uma linha por ...") e a chave.
+- Teste a chave: não nula e única. Falha de teste interrompe a camada seguinte.
+- Filtre pela coluna de partição antes de join amplo.

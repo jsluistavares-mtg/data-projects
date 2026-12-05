@@ -1,0 +1,32 @@
+---
+description: Estrutura dos projetos do portfólio de engenharia de dados
+alwaysApply: true
+---
+
+# Projetos do portfólio
+
+Cada projeto fica numa pasta na raiz. A raiz não recebe código de pipeline.
+
+```text
+nome-do-projeto/
+  README.md
+  .env.example
+  pyproject.toml      # ou requirements.txt com versões fixas
+  src/                # extração, carga e jobs
+  models/             # SQL ou modelos, se houver
+  tests/
+  data/samples/       # amostras pequenas e sintéticas
+```
+
+- O README abre com o problema de negócio, as fontes, as camadas, o grão das tabelas principais, o frescor esperado e um comando para reproduzir.
+- O caminho feliz roda com dados sintéticos ou públicos. Cite a licença da fonte. Não exija conta cloud.
+- Versões de dependências ficam fixadas. Bucket, schema, caminho e data de corte vêm de config ou variável de ambiente.
+- Não provisione recurso pago nem credencial real sem o usuário pedir.
+
+```bash
+# ❌ BAD — script solto na raiz do monorepo
+data-projects/load_orders.py
+
+# ✅ GOOD
+data-projects/sales-orders/src/load_orders.py
+```

@@ -1,0 +1,37 @@
+---
+description: Dez princípios de engenharia de dados e uso de formas normais
+alwaysApply: true
+---
+
+# Princípios do engenheiro de dados
+
+Formas normais governam entidade relacional. Os dez princípios abaixo são o padrão deste portfólio: engenharia funcional de dados (reprodutibilidade, imutabilidade, idempotência, determinismo) e modelagem dimensional na camada analítica.
+
+## Formas normais
+
+- **1FN:** valor atômico. Sem lista nem grupo repetido na coluna.
+- **2FN:** em chave composta, o atributo depende da chave inteira.
+- **3FN:** o atributo depende da chave, não de outro atributo não-chave.
+- Entidade na silver fica em 3FN. Fato na gold pode desnormalizar no star schema, com grão declarado.
+
+```text
+# ❌ BAD — city depende do cliente, não do pedido
+silver_sales_orders(order_id, customer_id, customer_city)
+
+# ✅ GOOD — entidade em 3FN; fato só carrega a chave
+silver_sales_customers(customer_id, city)
+gold_sales_fct_orders(order_id, customer_id, order_date, amount_brl)
+```
+
+## Dez princípios
+
+1. **Imutabilidade.** Correção na bronze é nova partição ou nova carga. A linha original não se altera no lugar.
+2. **Idempotência.** Reprocessar o mesmo intervalo produz o mesmo resultado, sem linha duplicada.
+3. **Determinismo.** A mesma entrada gera a mesma saída. Relógio do job só em coluna de auditoria.
+4. **Tempo de evento.** Partição, incremental e atraso usam quando o fato ocorreu, não quando o job rodou.
+5. **Contrato antes da carga.** Tipo, nulidade, chave e grão são declarados. Esquema não nasce de amostra.
+6. **Qualidade bloqueia.** Teste de chave ou frescor quebrado não publica a camada seguinte.
+7. **Incremental explícito.** Marca d'água e janela de atraso são declaradas. Full refresh é escolha documentada.
+8. **Backfill pelo mesmo código.** Reprocessar o passado usa o job da carga diária, com intervalo parametrizado.
+9. **Observabilidade.** Volume, frescor e quebra de esquema ficam visíveis no pipeline.
+10. **Modelar para o uso.** Entidade na silver tende a 3FN. Fato e dimensão na gold servem a consulta, com grão escrito.

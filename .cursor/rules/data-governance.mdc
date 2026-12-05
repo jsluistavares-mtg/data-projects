@@ -1,0 +1,40 @@
+---
+description: Governança — nomes, dono, linhagem, qualidade e mudança de contrato
+alwaysApply: true
+---
+
+# Governança
+
+Tabela publicada tem dono, contrato, linhagem e regra de qualidade.
+
+## Nomes
+
+- Tabela: `{camada}_{dominio}_{entidade}` (ex.: `silver_sales_orders`).
+- Fato e dimensão na gold: `gold_{dominio}_fct_{entidade}`, `gold_{dominio}_dim_{entidade}`.
+- Tempo: sufixo `_at` para instante (UTC) e `_date` para dia de negócio. Unidade no nome (`amount_brl`, `weight_kg`).
+- Sem abreviação opaca (`cust_cd`). Prefira `customer_id`.
+
+## Metadados obrigatórios
+
+- README registra dono do projeto, fonte upstream, grão, frescor e o que a tabela não responde.
+- Colunas de carga, quando houver persistência: `_loaded_at`, `_batch_id`, `_source`.
+- Cada modelo silver ou gold cita a tabela de origem. Sem linhagem, não entra na gold.
+
+## Qualidade
+
+- Expectativa mínima na tabela publicada: chave única e não nula, e frescor máximo aceitável.
+- Quebra de expectativa falha o pipeline. Não converta teste em aviso ignorado.
+- Mudança incompatível (renomear coluna, mudar tipo ou mudar grão) exige nota de migração no README e, se já houver consumidor, novo nome ou nova versão.
+
+```text
+# ❌ BAD
+orders_vFinal, amt, dt, cust
+
+# ✅ GOOD
+gold_sales_fct_orders
+  order_id        chave, uma linha por pedido
+  order_date      dia de negócio
+  amount_brl
+  customer_id
+  _loaded_at
+```

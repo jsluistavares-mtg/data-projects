@@ -1,0 +1,46 @@
+{
+  "seed": 20260107,
+  "batch_1": {
+    "dir": "batch_2026-01-07",
+    "from": "2026-01-01",
+    "to": "2026-01-07",
+    "orders": 200
+  },
+  "batch_2": {
+    "dir": "batch_2026-01-08",
+    "from": "2026-01-08",
+    "to": "2026-01-08",
+    "orders": 20
+  },
+  "customer_city_change": {
+    "customer_id": "cus_0000",
+    "city_batch_1": "Sao Paulo",
+    "city_batch_2": "Curitiba"
+  },
+  "sample_late_order_id": "ord_0010",
+  "sample_late_order_date": "2026-01-06",
+  "late_payment_order_ids": [
+    "ord_0000",
+    "ord_0010",
+    "ord_0020",
+    "ord_0030",
+    "ord_0040",
+    "ord_0050",
+    "ord_0060",
+    "ord_0070",
+    "ord_0080",
+    "ord_0090",
+    "ord_0100",
+    "ord_0110",
+    "ord_0120",
+    "ord_0130",
+    "ord_0140",
+    "ord_0150",
+    "ord_0160",
+    "ord_0170",
+    "ord_0180",
+    "ord_0190"
+  ],
+  "refund_order_id": "ord_0006",
+  "refund_order_date": "2026-01-07"
+}

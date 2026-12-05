@@ -1,0 +1,32 @@
+---
+description: Questionar custo e performance antes de aumentar compute
+alwaysApply: true
+---
+
+# Custo e performance
+
+Corte leitura e reprocessamento antes de aumentar compute. Recurso pago só quando o usuário pedir.
+
+Antes de fechar um job ou uma consulta, responda:
+
+- Qual predicado corta partição ou arquivo antes do join?
+- A execução relê o histórico inteiro ou só a janela incremental?
+- O join multiplica linha? A agregação reduz antes do shuffle?
+- A partição gera arquivo pequeno demais, e dá para compactar?
+- O que fica ligado com a carga parada?
+
+```sql
+-- ❌ BAD — varre a fato e junta antes de filtrar
+select *
+from gold_sales_fct_orders f
+join gold_sales_dim_customer c on c.customer_id = f.customer_id;
+
+-- ✅ GOOD — corta a partição, projeta coluna, agrega no grão
+select f.order_date, sum(f.amount_brl) as amount_brl
+from gold_sales_fct_orders f
+where f.order_date = date '2026-01-15'
+group by f.order_date;
+```
+
+- Full scan, `SELECT *` em tabela grande e cluster maior pedem decisão registrada, com o volume que motivou.
+- Afirme ganho só com antes e depois: tempo, bytes lidos ou linhas processadas. Sem número, trate como hipótese.

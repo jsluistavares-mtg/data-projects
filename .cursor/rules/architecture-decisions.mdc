@@ -1,0 +1,28 @@
+---
+description: Desenho de arquitetura e registro de decisão técnica
+alwaysApply: true
+---
+
+# Arquitetura e decisão técnica
+
+Desenho e ferramenta nascem do problema, do volume e do contrato. Questione componente que a amostra local não exercita.
+
+Antes de acrescentar orquestrador, fila, lake, warehouse ou catálogo, registre no README:
+
+1. Problema, grão, frescor e volume de referência.
+2. Fluxo da fonte até a gold, e o que cada caixa faz.
+3. Decisão: escolha, duas alternativas dispensadas, custo de operar.
+4. O que fica de fora nesta versão.
+
+```text
+# ❌ BAD
+Kafka + Spark + Airflow para um CSV diário de amostra.
+
+# ✅ GOOD
+CSV sintético → bronze particionado por order_date → DuckDB.
+Airflow entra quando houver agendamento real, com a decisão registrada.
+```
+
+- Decisão que muda grão, frescor, custo ou ferramenta ganha um bloco "Decisão" no README: data, contexto, escolha, consequência.
+- Ao propor arquitetura, entregue as quatro respostas. Pergunte ao usuário só volume, latência ou orçamento quando não der para inferir.
+- Recuse stack padrão quando uma opção menor cumpre o mesmo contrato.

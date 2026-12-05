@@ -1,0 +1,25 @@
+[project]
+name = "ecommerce-orders"
+version = "0.1.0"
+description = "Lakehouse local de pedidos com Spark e Delta"
+requires-python = ">=3.11"
+dependencies = [
+    "pyspark==4.2.0",
+    "delta-spark==4.4.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.5",
+]
+
+[build-system]
+requires = ["setuptools==75.8.2"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

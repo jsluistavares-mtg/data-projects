@@ -1,0 +1,34 @@
+---
+description: Segurança de segredos, dados sensíveis e mínimo privilégio
+alwaysApply: true
+---
+
+# Segurança
+
+Segredo, credencial e dado pessoal não entram no repositório nem em log.
+
+## Segredos
+
+- Connection string, token, senha e chave ficam em variável de ambiente ou secret manager. O código só referencia o nome.
+- Commite `.env.example` com valores vazios. Não commite `.env`, `credentials.json`, chave `.pem` nem dump.
+- Não imprima segredo, header de autorização nem linha completa de dado pessoal em log, `print` ou mensagem de erro.
+
+```python
+# ❌ BAD
+engine = create_engine("postgresql://app:S3cret@host:5432/warehouse")
+
+# ✅ GOOD
+engine = create_engine(os.environ["WAREHOUSE_URL"])
+```
+
+## Dados sensíveis
+
+- Portfólio usa dado sintético ou público. Não copie extrato real de cliente, CPF, cartão ou e-mail operacional para o repo.
+- Classifique colunas pessoais antes de modelar. Projete só as colunas necessárias à pergunta de negócio.
+- Identificador estável que não precise do valor original usa hash com sal fora do repositório.
+- Papel de origem: leitura. Papel de destino: escrita só no schema do projeto.
+
+## Transporte e dependências
+
+- Mantenha verificação TLS. Não use `verify=False` nem desabilite SSL para destravar conexão.
+- Dependências têm versão fixa. Não rode `pip install` solto como passo de reprodução.

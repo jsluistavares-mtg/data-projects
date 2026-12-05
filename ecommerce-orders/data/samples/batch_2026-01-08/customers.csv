@@ -1,0 +1,41 @@
+customer_id,customer_name,city,signup_date
+cus_0000,Cliente 0000,Curitiba,2025-01-01
+cus_0001,Cliente 0001,Curitiba,2025-01-04
+cus_0002,Cliente 0002,Recife,2025-01-07
+cus_0003,Cliente 0003,Belo Horizonte,2025-01-10
+cus_0004,Cliente 0004,Porto Alegre,2025-01-13
+cus_0005,Cliente 0005,Sao Paulo,2025-01-16
+cus_0006,Cliente 0006,Curitiba,2025-01-19
+cus_0007,Cliente 0007,Recife,2025-01-22
+cus_0008,Cliente 0008,Belo Horizonte,2025-01-25
+cus_0009,Cliente 0009,Porto Alegre,2025-01-28
+cus_0010,Cliente 0010,Sao Paulo,2025-01-31
+cus_0011,Cliente 0011,Curitiba,2025-02-03
+cus_0012,Cliente 0012,Recife,2025-02-06
+cus_0013,Cliente 0013,Belo Horizonte,2025-02-09
+cus_0014,Cliente 0014,Porto Alegre,2025-02-12
+cus_0015,Cliente 0015,Sao Paulo,2025-02-15
+cus_0016,Cliente 0016,Curitiba,2025-02-18
+cus_0017,Cliente 0017,Recife,2025-02-21
+cus_0018,Cliente 0018,Belo Horizonte,2025-02-24
+cus_0019,Cliente 0019,Porto Alegre,2025-02-27
+cus_0020,Cliente 0020,Sao Paulo,2025-03-02
+cus_0021,Cliente 0021,Curitiba,2025-03-05
+cus_0022,Cliente 0022,Recife,2025-03-08
+cus_0023,Cliente 0023,Belo Horizonte,2025-03-11
+cus_0024,Cliente 0024,Porto Alegre,2025-03-14
+cus_0025,Cliente 0025,Sao Paulo,2025-03-17
+cus_0026,Cliente 0026,Curitiba,2025-03-20
+cus_0027,Cliente 0027,Recife,2025-03-23
+cus_0028,Cliente 0028,Belo Horizonte,2025-03-26
+cus_0029,Cliente 0029,Porto Alegre,2025-03-29
+cus_0030,Cliente 0030,Sao Paulo,2025-04-01
+cus_0031,Cliente 0031,Curitiba,2025-04-04
+cus_0032,Cliente 0032,Recife,2025-04-07
+cus_0033,Cliente 0033,Belo Horizonte,2025-04-10
+cus_0034,Cliente 0034,Porto Alegre,2025-04-13
+cus_0035,Cliente 0035,Sao Paulo,2025-04-16
+cus_0036,Cliente 0036,Curitiba,2025-04-19
+cus_0037,Cliente 0037,Recife,2025-04-22
+cus_0038,Cliente 0038,Belo Horizonte,2025-04-25
+cus_0039,Cliente 0039,Porto Alegre,2025-04-28
